@@ -20,7 +20,12 @@ SDL_LIBS =
 
 CC=emcc
 CFLAGS+=-DFEATURE_SOUND -s SDL2_MIXER_FORMATS='["mid"]' $(SDL_CFLAGS)
-LDFLAGS+=--preload-file doom1.wad -s USE_SDL=2 -s USE_SDL_MIXER=2 #--preload-file timidity.cfg --preload-file dgguspat
+# NOTE (Task 6 build, 2026-07-14): --pre-js preload_wad.js adds the
+# `?wad=<name>` runtime-override seam (Case B from Task 1: this WAD is
+# baked via --preload-file, so an in-cwd fetch + -iwad argv override is
+# needed to load a different one without rebuilding). See that file for
+# the full mechanism.
+LDFLAGS+=--preload-file doom1.wad -s USE_SDL=2 -s USE_SDL_MIXER=2 --pre-js preload_wad.js #--preload-file timidity.cfg --preload-file dgguspat
 LIBS+=-lm -lc $(SDL_LIBS)
 
 # subdirectory for objects

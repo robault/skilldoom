@@ -9,5 +9,12 @@ wads/*
 !wads/freedoom1.wad
 !wads/freedoom2.wad
 !wads/FREEDOOM-COPYING.txt
+
+# Player-provided WADs for the ?wad= bring-your-own-WAD feature (Task 6).
+# `wads/*` above is root-anchored and does NOT cover this dist/ subdirectory,
+# so it needs its own rule. Keep the directory itself in clones via .gitkeep.
+dist/wads/*
+!dist/wads/.gitkeep
+
 node_modules/
 .DS_Store

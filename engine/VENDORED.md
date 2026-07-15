@@ -31,3 +31,19 @@ ports need to be selected explicitly instead. The patch:
 
 See the `NOTE (Task 1 build, 2026-07-14)` comment directly above `SDL_CFLAGS`
 in that file for the inline rationale.
+
+`doomgeneric/preload_wad.js` is a new file (not upstream), added for Task 6
+"bring-your-own-WAD" support. It's wired into the build via `--pre-js
+preload_wad.js`, also appended to `LDFLAGS` in `Makefile.emscripten` (see the
+`NOTE (Task 6 build, 2026-07-14)` comment directly above that LDFLAGS line).
+
+The baked-in WAD (`doom1.wad`, a renamed freedoom1.wad, embedded into
+`doomgeneric.data` via `--preload-file`) still loads by default with no
+`?wad=` query param — this patch doesn't touch that path. When `?wad=<name>`
+is present, `preload_wad.js` runs as a `Module.preRun` hook: it sanitizes
+`<name>` to a bare filename (rejecting `/`, `\`, and `..`), fetches
+`wads/<name>` (same-origin, relative to the served `dist/`) into MEMFS via
+`FS.createPreloadedFile`, and sets `Module.arguments = ['-iwad', '<name>']`
+so `d_iwad.c`'s `D_FindIWAD()` uses it instead of the baked-in default. A
+missing/unfetchable WAD fails loudly (console error + `alert`) rather than
+silently falling back.

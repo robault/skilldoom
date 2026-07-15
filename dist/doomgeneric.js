@@ -76,7 +76,7 @@ var ENVIRONMENT_IS_SHELL = !ENVIRONMENT_IS_WEB && !ENVIRONMENT_IS_NODE && !ENVIR
 
 // --pre-jses are emitted after the Module integration code, so that they can
 // refer to Module (if they choose; they can also define Module)
-// include: /var/folders/w6/84cy02ms2m7b_9sh4wv_xcc80000gn/T/tmpo9rkyi63.js
+// include: /var/folders/w6/84cy02ms2m7b_9sh4wv_xcc80000gn/T/tmp2ikdszrn.js
 
   if (!Module['expectedDataFileDownloads']) Module['expectedDataFileDownloads'] = 0;
   Module['expectedDataFileDownloads']++;
@@ -203,21 +203,86 @@ var ENVIRONMENT_IS_SHELL = !ENVIRONMENT_IS_WEB && !ENVIRONMENT_IS_NODE && !ENVIR
 
   })();
 
-// end include: /var/folders/w6/84cy02ms2m7b_9sh4wv_xcc80000gn/T/tmpo9rkyi63.js
-// include: /var/folders/w6/84cy02ms2m7b_9sh4wv_xcc80000gn/T/tmp7yboamm1.js
+// end include: /var/folders/w6/84cy02ms2m7b_9sh4wv_xcc80000gn/T/tmp2ikdszrn.js
+// include: /var/folders/w6/84cy02ms2m7b_9sh4wv_xcc80000gn/T/tmpjvsjqoyk.js
 
     // All the pre-js content up to here must remain later on, we need to run
     // it.
     if ((typeof ENVIRONMENT_IS_WASM_WORKER != 'undefined' && ENVIRONMENT_IS_WASM_WORKER) || (typeof ENVIRONMENT_IS_PTHREAD != 'undefined' && ENVIRONMENT_IS_PTHREAD) || (typeof ENVIRONMENT_IS_AUDIO_WORKLET != 'undefined' && ENVIRONMENT_IS_AUDIO_WORKLET)) Module['preRun'] = [];
     var necessaryPreJSTasks = Module['preRun'].slice();
-  // end include: /var/folders/w6/84cy02ms2m7b_9sh4wv_xcc80000gn/T/tmp7yboamm1.js
-// include: /var/folders/w6/84cy02ms2m7b_9sh4wv_xcc80000gn/T/tmp9zaidexr.js
+  // end include: /var/folders/w6/84cy02ms2m7b_9sh4wv_xcc80000gn/T/tmpjvsjqoyk.js
+// include: preload_wad.js
+// ClaudeDoom: bring-your-own-WAD support (Task 6).
+//
+// Wired in via `--pre-js` in Makefile.emscripten, so this runs inside the
+// generated doomgeneric.js, after the page's inline script has already
+// created `Module` (see dist/index.html) but before the Emscripten runtime
+// starts (before FS is torn down / main() is called).
+//
+// Default behavior (no `?wad=` query param) is untouched: we return early,
+// Module.arguments stays unset, and doom1.wad — a renamed freedoom1.wad
+// baked into doomgeneric.data at build time via --preload-file — is what
+// D_FindIWAD() finds by scanning known IWAD names in the cwd, exactly as
+// before this patch existed.
+//
+// With `?wad=<name>`, we:
+//   1. Sanitize <name> to a bare filename (no `/`, `\`, or `..`) so the
+//      fetch below can't escape the `wads/` directory served alongside
+//      this page.
+//   2. Fetch `wads/<name>` (same-origin, relative to dist/) into MEMFS
+//      before main() runs, via the canonical FS.createPreloadedFile
+//      pre-run hook.
+//   3. Point argv at it with `-iwad <name>`, which d_iwad.c's
+//      D_FindIWAD() honors via M_CheckParmWithArgs("-iwad", 1) in
+//      preference to its normal IWAD search.
+//
+// A missing/unfetchable WAD fails loudly (console error + alert) rather
+// than silently falling back to the baked-in default.
+(function () {
+  var rawWad = new URLSearchParams(location.search).get('wad');
+  if (!rawWad) {
+    return;
+  }
+
+  if (rawWad.indexOf('/') !== -1 || rawWad.indexOf('\\') !== -1 || rawWad.indexOf('..') !== -1) {
+    var msg = '[ClaudeDoom] Rejected wad parameter (must be a bare filename, no path separators): ' + rawWad;
+    console.error(msg);
+    alert(msg);
+    return;
+  }
+
+  var wad = rawWad;
+
+  Module['arguments'] = ['-iwad', wad];
+
+  Module['preRun'] = Module['preRun'] || [];
+  Module['preRun'].push(function () {
+    FS.createPreloadedFile(
+      '/',
+      wad,
+      'wads/' + wad,
+      true,
+      false,
+      function () {
+        console.log('[ClaudeDoom] Loaded WAD from wads/' + wad);
+      },
+      function () {
+        var msg = '[ClaudeDoom] Failed to load WAD "wads/' + wad + '" (fetch failed or 404). ' +
+          'Make sure the file exists in dist/wads/.';
+        console.error(msg);
+        alert(msg);
+      }
+    );
+  });
+})();
+// end include: preload_wad.js
+// include: /var/folders/w6/84cy02ms2m7b_9sh4wv_xcc80000gn/T/tmpt5o8yp1x.js
 
     if (!Module['preRun']) throw 'Module.preRun should exist because file support used it; did a pre-js delete it?';
     necessaryPreJSTasks.forEach((task) => {
       if (Module['preRun'].indexOf(task) < 0) throw 'All preRun tasks that exist before user pre-js code should remain after; did you replace Module or modify Module.preRun?';
     });
-  // end include: /var/folders/w6/84cy02ms2m7b_9sh4wv_xcc80000gn/T/tmp9zaidexr.js
+  // end include: /var/folders/w6/84cy02ms2m7b_9sh4wv_xcc80000gn/T/tmpt5o8yp1x.js
 
 
 var programArgs = [];
