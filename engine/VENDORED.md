@@ -9,7 +9,9 @@
 
 A copy of the upstream source tree (`.git/` removed) at the pinned commit
 above. Upstream `LICENSE` and all per-file copyright headers are preserved
-untouched.
+untouched. Upstream's own `.gitignore` was intentionally dropped during
+vendoring: it contains a bare `doomgeneric` pattern which, if kept, would
+cause this repo's git to ignore the entire `doomgeneric/` source subtree.
 
 Build artifacts from compiling this tree are **not** vendored here — they're
 excluded on purpose: `*.o` object files, the emscripten build outputs

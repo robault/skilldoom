@@ -1,5 +1,6 @@
 {
   "name": "claudedoom",
+  "description": "ClaudeDoom — DOOM in the Claude preview pane. Prebuilt wasm, zero installs, zero network calls.",
   "owner": {
     "name": "Robert Ault"
   },
