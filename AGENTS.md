@@ -38,18 +38,15 @@ launch config that starts the server and opens a preview pane for you. See
 commands.
 
 ### OpenClaw
-> Untested on this machine — OpenClaw is not installed here. The commands
-> below are cited from the OpenClaw docs, not verified against a real
-> install by this project.
+> Untested on this machine — OpenClaw is not installed here. The behavior
+> and command below are cited from the OpenClaw docs, not verified against
+> a real install by this project.
 
 Skills follow the AgentSkills spec and auto-load from `<workspace>/skills/`,
 so `skills/claudedoom/SKILL.md` is picked up automatically when OpenClaw is
 run from a clone of this repo — per the
-[OpenClaw skills docs](https://docs.openclaw.ai/tools/skills):
-
-```
-openclaw skills install ./skills/claudedoom
-```
+[OpenClaw skills docs](https://docs.openclaw.ai/tools/skills). No install
+step needed.
 
 An agent with the managed browser tool can open the game itself — per the
 [OpenClaw browser docs](https://docs.openclaw.ai/cli/browser):
