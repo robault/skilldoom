@@ -138,7 +138,46 @@
         monitorRunDependencies(left) {
           this.totalDependencies = Math.max(this.totalDependencies, left);
           setStatus(left ? 'Preparing… (' + (this.totalDependencies - left) + '/' + this.totalDependencies + ')' : '');
-        }
+        },
+        // MIDI music is optional: if GUS instrument patches exist in
+        // dist/timidity/ (fetched at setup time — see "Enable music" in
+        // AGENTS.md), mount them into the virtual FS before main() runs so
+        // SDL_mixer's Timidity synth finds them. Absent patches mean the
+        // pre-music behavior: sound effects only.
+        preRun: [function mountTimidityPatches() {
+          addRunDependency('timidity-patches');
+          var done = () => removeRunDependency('timidity-patches');
+          fetch('timidity/timidity.cfg')
+            .then((r) => r.ok ? r.text() : Promise.reject('no timidity.cfg'))
+            .then((cfg) => {
+              // Config lines map program numbers to patch names
+              // ("0 acpiano") — collect the names, fetch each .pat file.
+              var names = [...new Set(
+                cfg.split('\n')
+                  .map((line) => line.replace(/#.*/, '').trim())
+                  .map((line) => /^\d+\s+(\S+)/.exec(line))
+                  .filter(Boolean)
+                  .map((m) => m[1].replace(/\.pat$/, ''))
+              )];
+              Module.FS_createPath('/', 'timidity', true, true);
+              // SDL_mixer's Timidity probes "timidity.cfg" relative to the
+              // cwd (/); the dir directive points it at the patch files.
+              Module.FS_createDataFile('/', 'timidity.cfg',
+                'dir /timidity\n' + cfg, true, false);
+              return Promise.all(names.map((name) =>
+                fetch('timidity/' + name + '.pat')
+                  .then((r) => r.ok ? r.arrayBuffer() : Promise.reject(name))
+                  .then((buf) => Module.FS_createDataFile('/timidity',
+                    name + '.pat', new Uint8Array(buf), true, false))
+              )).then(() => {
+                console.log('SkillDoom: mounted ' + names.length + ' GUS patches for MIDI music');
+              });
+            })
+            .catch((why) => {
+              console.log('SkillDoom: no music — ' + why + ' (sound effects only; see "Enable music" in AGENTS.md)');
+            })
+            .finally(done);
+        }]
       };
       setStatus('Loading…');
       window.onerror = window.onunhandledrejection = () => {
