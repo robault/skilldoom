@@ -19,52 +19,24 @@
 
 ## Don't use this — use [Agents in Amnesia (AIAIO)](https://github.com/sene1337/aiaio) by [@bradmillscan](https://x.com/bradmillscan)
 
-*Yeah yeah, I know. Everyone is a brand and everything is about self promotion. Why not SkillDoom?*
+*Yeah yeah, I know. Everyone's a brand and everything is self-promotion. So why is SkillDoom pointing you at someone else's game?*
 
-This is just a wrapper around Doom and let's be honest, its not the first. That it's a custom WASM compile shipping with an instantly playable Freedoom with music (you grab - instructions below) meant to run in the browser preview of your agent app makes it unique I suppose. Yeah, it's fun. Doom is fun on a Samsung Refridgerator too. 
+Because this is a Doom wrapper, and not even close to the first. Custom WASM build, instantly playable Freedoom, music you can grab (instructions below), all inside your agent's browser preview — unique enough, I suppose. But Doom is fun on a Samsung refrigerator too.
 
-But I'm directing you to Agents in Amnesia because I think it's got legs. The game is new, unique, and has that "I could play this a lot" kind of charm.
+[Agents in Amnesia (AIAIO)](https://github.com/sene1337/aiaio) has legs. It's new, it's got that "I could play this a lot" charm, and unlike anything on this page it turns *your own agent sessions* into the levels.
 
-Here's the thing...2025 was the year of prompting right? And 2026 is all about agentic. 
+Here's the thing. 2025 was the year of prompting; 2026 is agentic. The job changed. I used to toil away, every keystroke, every line (holy crap that sentence sounds like AI... look, I wrote it, ok?). Now AI does the boilerplate while we orchestrate subagents across worktrees — remember "n-tier"? — and what's left for us is supervision: babysitting permission popups, because your org locked things down. Which they have. [Right!?](https://www.reddit.com/r/OpenAI/comments/1uvcipm/warning_gpt_56_randomly_deleting_files/)
 
-So as software eengineers, our jobs have changed. I used to toil away, every keystroke, every line. (holy crap that sentence sounds like AI...look, I wrote it ok?)
+So you task-switch while the agent works. Then it stops on a permission and sits. You're deep in your Outlook inbox, the AI is stuck, the work is stuck, progress is stuck — and you're napping at 1pm from the switching fatigue anyway.
 
-But now AI does the boilerplate. 
+Or: stay in the app and play your own sessions. A few runs of AIAIO and I was watching my own behavior played back to me — a view of how I actually use AI that I couldn't get any other way. From a game!!!
 
-In fact, with work trees we're orchestrating sub agents across our n-tier applications. Remember "n-tier"?
+If you're a lead thinking **"no way am I letting people play games on the company dime"** — you're right, if we're talking about Doom. But you're already paying people to babysit permission alerts. Tech companies buy ping pong tables and PlayStations; AIAIO keeps the attention in the app and hands you back an engineer a little more self-aware about how they work with AI. If I were the boss, that's worth paying for.
 
-Sure, you can task switch, and then you'll be taking a nap at 1pm because of the fatigue.
-
-Or...while your agents are working, and you need to babysit permissions popups anyway because your org has locked down permissions... 
-
-Which they are, right!?
-
-[https://www.reddit.com/r/OpenAI/comments/1uvcipm/warning_gpt_56_randomly_deleting_files/](https://www.reddit.com/r/OpenAI/comments/1uvcipm/warning_gpt_56_randomly_deleting_files/)
-
-Look...
-
-If you're a lead, or manager, or whatever, you're thinking **No way am I allowing people to play games on the company dime!"**
-
-You're right...if we're talking about Doom. But AIAIO is different.
-
-You're paying people to babysit permissions alerts anyway. Task switching means the AI sits. Your employee is organizing their Outlook inbox, the AI is stuck, the work is stuck, progress is stuck.
-
-So unstick it by letting their subconcious bake on their own use of AI *in-session*.
-
-Focus their attention back into the app.
-
-After playing AIAIO a few times as a software engineer, I started seeing my own behavior played back to me. It gave me a view into how I was using AI that I couldn't see otherwise. By playing a game!!!
-
-Tech companies have ping pong tables and play stations, why not [Agents in Amnesia (AIAIO)](https://github.com/sene1337/aiaio)?
-
-Besides, it'll make you a little more self aware of your own use of AI.
-
-If I were a boss, manager, lead, whatever, I think that's worth paying for. 
-
-**...if you're still like "nah bro, Claude's on Ultracode, so give me 'Ultra-Violence'"...read on I guess...**
+**...if you're still like "nah bro, Claude's on Ultracode, so give me 'Ultra-Violence'"... read on I guess...**
 
 <div align="center">
-  <img src="docs/kip-mcp.jpg" width="320" alt="I wrote a custom hook to block rm -rf and inject dynamic context in each turn, so I guess you could say it's getting pretty serioous.">
+  <img src="docs/kip-mcp.jpg" width="320" alt="I wrote a custom hook to block rm -rf and inject dynamic context in each turn, so I guess you could say it's getting pretty serious.">
 </div>
 
 ## Setup
