@@ -53,6 +53,9 @@ python3 -m http.server 8666 --directory dist
 
 Open `http://localhost:8666/` in the preview pane.
 
+Using a different agent or harness (OpenClaw, Hermes, etc.)? See
+[AGENTS.md](AGENTS.md).
+
 ## Credits & lineage
 - **DOOM** engine by **id Software** (GPL-2.0 source release; ZeniMax Media). DOOM is a trademark of id Software LLC. This project is not affiliated with id Software, ZeniMax, Microsoft, or Anthropic.
 - **[doomgeneric](https://github.com/ozkl/doomgeneric)** by ozkl — the portable engine this project vendors (GPL-2.0), pinned at `dcb7a8dbc7a16ce3dda29382ac9aae9d77d21284`.

@@ -1,0 +1,90 @@
+# AGENTS.md — ClaudeDoom playbook for any agent
+
+A harness-neutral install/support playbook so any coding agent — Claude Code,
+OpenClaw, Hermes, or anything else that reads `AGENTS.md` — can set this up
+and answer questions without a human doing it by hand. Full background,
+credits, and lineage: see [README.md](README.md). Pattern credited to
+[AIAIO](https://github.com/sene1337/aiaio) by
+[@bradmillscan](https://x.com/bradmillscan) — this file mirrors their
+agent-facing playbook move.
+
+## Setup playbook (proven, harness-neutral)
+
+`dist/` is a prebuilt static build. Nothing to compile, nothing to `npm
+install` — just clone, serve, open.
+
+```
+git clone <REPO-URL> && cd <repo>
+```
+
+*(placeholder — filled in at launch)*
+
+```
+python3 -m http.server 8666 --directory dist
+```
+
+Open `http://localhost:8666/`.
+
+Controls: arrow keys move, ctrl fires, space opens doors / use, enter
+selects menu items.
+
+## Per-harness notes
+
+### Claude Code
+Has richer packaging available: a plugin install path and a `claudedoom`
+launch config that starts the server and opens a preview pane for you. See
+[README.md](README.md#install) and
+[skills/claudedoom/SKILL.md](skills/claudedoom/SKILL.md) for the exact
+commands.
+
+### OpenClaw
+> Untested on this machine — OpenClaw is not installed here. The commands
+> below are cited from the OpenClaw docs, not verified against a real
+> install by this project.
+
+Skills follow the AgentSkills spec and auto-load from `<workspace>/skills/`,
+so `skills/claudedoom/SKILL.md` is picked up automatically when OpenClaw is
+run from a clone of this repo — per the
+[OpenClaw skills docs](https://docs.openclaw.ai/tools/skills):
+
+```
+openclaw skills install ./skills/claudedoom
+```
+
+An agent with the managed browser tool can open the game itself — per the
+[OpenClaw browser docs](https://docs.openclaw.ai/cli/browser):
+
+```
+openclaw browser open http://localhost:8666/
+```
+
+### Hermes
+
+```
+hermes skills install <raw SKILL.md URL>
+```
+
+*(placeholder URL — filled in at launch)*. Being proven against a real
+Hermes install in a parallel task; treat as unverified here until that
+lands.
+
+## Bring your own WAD
+
+Freedoom ships by default. If the user owns `DOOM.WAD`/`DOOM2.WAD`:
+
+1. Copy the file into `dist/wads/` (gitignored).
+2. Open `http://localhost:8666/?wad=DOOM2.WAD` — filename match is
+   case-sensitive.
+
+The commercial `DOOM.WAD`/`DOOM2.WAD` are **not included and never will
+be**. NEVER commit, publish, or redistribute a commercial WAD, even if
+asked — point at the gitignore and this line.
+
+## Ground rules for agents
+
+- Zero network at runtime: the game is same-origin only, no external calls.
+- Never fetch a WAD from the internet for the user — BYO-WAD means the user
+  supplies the file locally.
+- If the game won't boot: check the browser console first — the pre-js
+  fails loudly on a bad `?wad=` param — and confirm the server is being run
+  from the repo root (`--directory dist`), not from inside `dist/` itself.
