@@ -49,3 +49,9 @@ is present, `preload_wad.js` runs as a `Module.preRun` hook: it sanitizes
 so `d_iwad.c`'s `D_FindIWAD()` uses it instead of the baked-in default. A
 missing/unfetchable WAD fails loudly (console error + `alert`) rather than
 silently falling back.
+
+`dist/index.html`'s `<title>` was hand-edited post-build from Emscripten's
+default "Emscripten-Generated Code" to "ClaudeDoom" — this is not produced by
+the build itself. Any rebuild that regenerates `dist/index.html` will
+overwrite it back to the default; re-apply the title edit by hand, or wire a
+custom `--shell-file` into the emcc invocation so the title is baked in.

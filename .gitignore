@@ -5,6 +5,11 @@ DOOM2.WAD
 doom.wad
 doom1.wad
 doom2.wad
+
+# Generic catch-all: any WAD file, anywhere in the tree, either case.
+*.wad
+*.WAD
+
 wads/*
 !wads/freedoom1.wad
 !wads/freedoom2.wad
@@ -18,3 +23,6 @@ dist/wads/*
 
 node_modules/
 .DS_Store
+
+# Superpowers skill/session scratch data — local working-copy only, never shipped.
+.superpowers/

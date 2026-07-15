@@ -2,7 +2,7 @@
 
 Cross-agent journal, adopted from AIAIO's habit of leaving durable notes for
 whichever agent picks up the work next. Terse, facts only — full narrative
-detail lives in `.superpowers/sdd/task-*-report.md`.
+detail lives in the per-task session reports from the initial build.
 
 ## 2026-07-14 — v0.1.0 build (Tasks 1-6)
 
@@ -62,8 +62,8 @@ detail lives in `.superpowers/sdd/task-*-report.md`.
 
 - **Local-path plugin e2e (Task 5):** `claude plugin marketplace add
   <local-path>` and `claude plugin install claudedoom@claudedoom` both work
-  against a real (isolated-`HOME`) Claude Code install — full transcript in
-  `.superpowers/sdd/task-5-report.md`. `source: "./"` in
+  against a real (isolated-`HOME`) Claude Code install — verified during the
+  initial build session. `source: "./"` in
   `.claude-plugin/marketplace.json` (marketplace root == plugin root) is a
   documented, sanctioned pattern, not a workaround. The GitHub
   `owner/repo`-shorthand install path is untested and stays untested until

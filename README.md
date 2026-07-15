@@ -26,7 +26,7 @@ don't run this yet, it doesn't resolve to anything today)*
 ### Proven today: local-path install
 
 This exact flow was tested end-to-end against a real Claude Code install
-(isolated `HOME`, full transcript in `.superpowers/sdd/task-5-report.md`):
+using an isolated `HOME`.
 
 ```
 claude plugin marketplace add /path/to/ClaudeDoom
@@ -38,8 +38,8 @@ yourself and open the preview pane.
 
 ### No-plugin fallback
 
-Clone the repo, start the server, open the page — verified in
-`.superpowers/sdd/task-3-report.md` and `.superpowers/sdd/task-4-report.md`:
+Clone the repo, start the server, open the page — verified during the
+initial build session:
 
 ```
 git clone <REPO-URL> && cd <repo>
@@ -89,5 +89,4 @@ falling back to Freedoom.
 ## Status
 
 Core engine, launch config, plugin packaging, and BYO-WAD loading are all
-built and verified — see `.superpowers/sdd/` for the full per-task reports
-and command transcripts.
+built and verified end-to-end during the initial build session.
