@@ -78,7 +78,7 @@ Open `http://localhost:8666/`. Nothing to compile, nothing to install —
 `dist/` is prebuilt and the python one-liner is the entire stack.
 
 <div align="center">
-  <img src="docs/controls.svg" width="640" alt="Keyboard commands: arrow keys move, ctrl fires, space uses and opens doors, enter selects menu items">
+  <img src="docs/controls.svg" width="680" alt="Keyboard commands: WASD or arrow keys move, ctrl fires, space uses and opens doors, enter selects menu items">
 </div>
 
 Audio starts muted so the demons don't announce themselves to your whole
