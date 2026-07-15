@@ -1,4 +1,4 @@
-// ClaudeDoom: bring-your-own-WAD support (Task 6).
+// SkillDoom: bring-your-own-WAD support (Task 6).
 //
 // Wired in via `--pre-js` in Makefile.emscripten, so this runs inside the
 // generated doomgeneric.js, after the page's inline script has already
@@ -31,7 +31,7 @@
   }
 
   if (rawWad.indexOf('/') !== -1 || rawWad.indexOf('\\') !== -1 || rawWad.indexOf('..') !== -1) {
-    var msg = '[ClaudeDoom] Rejected wad parameter (must be a bare filename, no path separators): ' + rawWad;
+    var msg = '[SkillDoom] Rejected wad parameter (must be a bare filename, no path separators): ' + rawWad;
     console.error(msg);
     alert(msg);
     return;
@@ -50,10 +50,10 @@
       true,
       false,
       function () {
-        console.log('[ClaudeDoom] Loaded WAD from wads/' + wad);
+        console.log('[SkillDoom] Loaded WAD from wads/' + wad);
       },
       function () {
-        var msg = '[ClaudeDoom] Failed to load WAD "wads/' + wad + '" (fetch failed or 404). ' +
+        var msg = '[SkillDoom] Failed to load WAD "wads/' + wad + '" (fetch failed or 404). ' +
           'Make sure the file exists in dist/wads/.';
         console.error(msg);
         alert(msg);

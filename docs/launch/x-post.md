@@ -6,7 +6,8 @@ been sent anywhere.
 
 ## Post copy
 
-It runs DOOM. In Claude's preview pane. One command.
+SkillDoom. It runs DOOM. In Claude's preview pane. One command. Hurt me
+plenty.
 
 And the same trick runs @bradmillscan's AIAIO — which turns YOUR agent
 sessions into the game.
@@ -24,7 +25,7 @@ sessions into the game.
   higher-quality live-play capture gets recorded at launch time (someone
   actually playing, not the attract-mode demo), swap it in before posting.
 - Tag placement: `@bradmillscan` is the AIAIO author's handle
-  (https://x.com/bradmillscan per `skills/claudedoom/SKILL.md` and
+  (https://x.com/bradmillscan per `skills/skilldoom/SKILL.md` and
   `README.md`) — verify the handle is still current before posting, since
   handles can change and this was not re-verified at post time.
 - Keep the "not affiliated with Anthropic" framing consistent with

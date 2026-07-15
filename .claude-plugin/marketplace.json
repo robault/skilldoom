@@ -1,12 +1,12 @@
 {
-  "name": "claudedoom",
-  "description": "ClaudeDoom — DOOM in the Claude preview pane. Prebuilt wasm, zero installs, zero network calls.",
+  "name": "skilldoom",
+  "description": "SkillDoom — DOOM in the Claude preview pane. Prebuilt wasm, zero installs, zero network calls.",
   "owner": {
     "name": "Robert Ault"
   },
   "plugins": [
     {
-      "name": "claudedoom",
+      "name": "skilldoom",
       "source": "./",
       "description": "DOOM in the Claude preview pane."
     }

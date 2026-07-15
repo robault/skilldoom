@@ -1,4 +1,4 @@
-# ClaudeDoom Journal
+# SkillDoom Journal
 
 Cross-agent journal, adopted from AIAIO's habit of leaving durable notes for
 whichever agent picks up the work next. Terse, facts only — full narrative
@@ -61,10 +61,21 @@ detail lives in the per-task session reports from the initial build.
   commercial WAD.
 
 - **Local-path plugin e2e (Task 5):** `claude plugin marketplace add
-  <local-path>` and `claude plugin install claudedoom@claudedoom` both work
+  <local-path>` and `claude plugin install skilldoom@skilldoom` both work
   against a real (isolated-`HOME`) Claude Code install — verified during the
   initial build session. `source: "./"` in
   `.claude-plugin/marketplace.json` (marketplace root == plugin root) is a
   documented, sanctioned pattern, not a workaround. The GitHub
   `owner/repo`-shorthand install path is untested and stays untested until
   the repo is actually published (stealth mode).
+
+## 2026-07-15 — renamed ClaudeDoom → SkillDoom
+
+Renamed the product pre-publish: "Claude" is a registered Anthropic mark and
+the project targets multiple agent harnesses, not just Claude Code, so the
+old name overclaimed both trademark standing and scope; "SkillDoom" instead
+plays on SKILL.md as the universal cross-harness adapter and DOOM's own
+"Choose Skill Level" difficulty menu. All identifiers (`skilldoom`), prose,
+the skill directory (`skills/skilldoom/`), and the baked `dist/` build were
+updated; `docs/plans/2026-07-14-claudedoom-plan.md` is left untouched as a
+historical artifact.

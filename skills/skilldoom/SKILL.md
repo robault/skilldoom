@@ -1,16 +1,16 @@
 ---
-name: claudedoom
+name: skilldoom
 description: "Run DOOM in the Claude preview pane. Prebuilt WebAssembly — no compiling, no network calls. Ships Freedoom (free); players can drop in their own purchased WAD."
 tags: [gaming, doom, wasm, preview, openclaw, hermes]
 platforms: [macos, linux]
 ---
-# ClaudeDoom — DOOM in your preview pane
+# SkillDoom — DOOM in your preview pane
 
 Prebuilt wasm port of DOOM (doomgeneric engine, GPL-2.0) with Freedoom data.
 Everything is static and local: serve `dist/`, open the URL, play.
 
 ## When to use
-- "run doom" / "play doom" / "set up claudedoom"
+- "run doom" / "play doom" / "set up skilldoom"
 
 ## Setup (universal, proven)
 1. `git clone <REPO-URL> && cd <repo>` — nothing to install, `dist/` is prebuilt.
@@ -19,7 +19,7 @@ Everything is static and local: serve `dist/`, open the URL, play.
 
 ### Claude Code
 Richer packaging is available: a plugin install path (`claude plugin
-install claudedoom@claudedoom`) and a `claudedoom` launch config that
+install skilldoom@skilldoom`) and a `skilldoom` launch config that
 starts the server and opens a preview pane for you — use either instead of
 steps 2–3 above.
 

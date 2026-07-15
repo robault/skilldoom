@@ -1,14 +1,15 @@
-# ClaudeDoom (working title)
+# SkillDoom
 
-> "ClaudeDoom" is a working title — this project is not affiliated with
-> Anthropic, and the name may change.
+> This project is not affiliated with Anthropic. "SkillDoom" plays on the
+> SKILL.md format — the universal cross-harness adapter this project ships
+> as — and DOOM's own difficulty menu, "Choose Skill Level." Hurt me plenty.
 
 Serves a prebuilt wasm build of DOOM (via [doomgeneric](https://github.com/ozkl/doomgeneric))
 into a browser preview pane, with [Freedoom](https://freedoom.github.io/) 0.13.0
 bundled as free game data so it runs out of the box — no compiling, no network
 calls, one command to launch.
 
-![ClaudeDoom running in a browser preview pane](docs/hero.png)
+![SkillDoom running in a browser preview pane](docs/hero.png)
 
 ## Install
 
@@ -29,11 +30,11 @@ This exact flow was tested end-to-end against a real Claude Code install
 using an isolated `HOME`.
 
 ```
-claude plugin marketplace add /path/to/ClaudeDoom
-claude plugin install claudedoom@claudedoom
+claude plugin marketplace add /path/to/SkillDoom
+claude plugin install skilldoom@skilldoom
 ```
 
-Then say "run doom" / "play doom", or start the `claudedoom` launch config
+Then say "run doom" / "play doom", or start the `skilldoom` launch config
 yourself and open the preview pane.
 
 ### No-plugin fallback
@@ -45,7 +46,7 @@ initial build session:
 git clone <REPO-URL> && cd <repo>
 ```
 
-Then either start the `claudedoom` launch config, or run it directly:
+Then either start the `skilldoom` launch config, or run it directly:
 
 ```
 python3 -m http.server 8666 --directory dist

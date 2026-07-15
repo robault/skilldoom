@@ -1,4 +1,4 @@
-# AGENTS.md — ClaudeDoom playbook for any agent
+# AGENTS.md — SkillDoom playbook for any agent
 
 A harness-neutral install/support playbook so any coding agent — Claude Code,
 OpenClaw, Hermes, or anything else that reads `AGENTS.md` — can set this up
@@ -31,10 +31,10 @@ selects menu items.
 ## Per-harness notes
 
 ### Claude Code
-Has richer packaging available: a plugin install path and a `claudedoom`
+Has richer packaging available: a plugin install path and a `skilldoom`
 launch config that starts the server and opens a preview pane for you. See
 [README.md](README.md#install) and
-[skills/claudedoom/SKILL.md](skills/claudedoom/SKILL.md) for the exact
+[skills/skilldoom/SKILL.md](skills/skilldoom/SKILL.md) for the exact
 commands.
 
 ### OpenClaw
@@ -43,7 +43,7 @@ commands.
 > a real install by this project.
 
 Skills follow the AgentSkills spec and auto-load from `<workspace>/skills/`,
-so `skills/claudedoom/SKILL.md` is picked up automatically when OpenClaw is
+so `skills/skilldoom/SKILL.md` is picked up automatically when OpenClaw is
 run from a clone of this repo — per the
 [OpenClaw skills docs](https://docs.openclaw.ai/tools/skills). No install
 step needed.

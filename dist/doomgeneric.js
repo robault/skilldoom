@@ -76,7 +76,7 @@ var ENVIRONMENT_IS_SHELL = !ENVIRONMENT_IS_WEB && !ENVIRONMENT_IS_NODE && !ENVIR
 
 // --pre-jses are emitted after the Module integration code, so that they can
 // refer to Module (if they choose; they can also define Module)
-// include: /var/folders/w6/84cy02ms2m7b_9sh4wv_xcc80000gn/T/tmp2ikdszrn.js
+// include: /var/folders/w6/84cy02ms2m7b_9sh4wv_xcc80000gn/T/tmpfx6hu6mf.js
 
   if (!Module['expectedDataFileDownloads']) Module['expectedDataFileDownloads'] = 0;
   Module['expectedDataFileDownloads']++;
@@ -203,16 +203,16 @@ var ENVIRONMENT_IS_SHELL = !ENVIRONMENT_IS_WEB && !ENVIRONMENT_IS_NODE && !ENVIR
 
   })();
 
-// end include: /var/folders/w6/84cy02ms2m7b_9sh4wv_xcc80000gn/T/tmp2ikdszrn.js
-// include: /var/folders/w6/84cy02ms2m7b_9sh4wv_xcc80000gn/T/tmpjvsjqoyk.js
+// end include: /var/folders/w6/84cy02ms2m7b_9sh4wv_xcc80000gn/T/tmpfx6hu6mf.js
+// include: /var/folders/w6/84cy02ms2m7b_9sh4wv_xcc80000gn/T/tmp_32zjb9p.js
 
     // All the pre-js content up to here must remain later on, we need to run
     // it.
     if ((typeof ENVIRONMENT_IS_WASM_WORKER != 'undefined' && ENVIRONMENT_IS_WASM_WORKER) || (typeof ENVIRONMENT_IS_PTHREAD != 'undefined' && ENVIRONMENT_IS_PTHREAD) || (typeof ENVIRONMENT_IS_AUDIO_WORKLET != 'undefined' && ENVIRONMENT_IS_AUDIO_WORKLET)) Module['preRun'] = [];
     var necessaryPreJSTasks = Module['preRun'].slice();
-  // end include: /var/folders/w6/84cy02ms2m7b_9sh4wv_xcc80000gn/T/tmpjvsjqoyk.js
+  // end include: /var/folders/w6/84cy02ms2m7b_9sh4wv_xcc80000gn/T/tmp_32zjb9p.js
 // include: preload_wad.js
-// ClaudeDoom: bring-your-own-WAD support (Task 6).
+// SkillDoom: bring-your-own-WAD support (Task 6).
 //
 // Wired in via `--pre-js` in Makefile.emscripten, so this runs inside the
 // generated doomgeneric.js, after the page's inline script has already
@@ -245,7 +245,7 @@ var ENVIRONMENT_IS_SHELL = !ENVIRONMENT_IS_WEB && !ENVIRONMENT_IS_NODE && !ENVIR
   }
 
   if (rawWad.indexOf('/') !== -1 || rawWad.indexOf('\\') !== -1 || rawWad.indexOf('..') !== -1) {
-    var msg = '[ClaudeDoom] Rejected wad parameter (must be a bare filename, no path separators): ' + rawWad;
+    var msg = '[SkillDoom] Rejected wad parameter (must be a bare filename, no path separators): ' + rawWad;
     console.error(msg);
     alert(msg);
     return;
@@ -264,10 +264,10 @@ var ENVIRONMENT_IS_SHELL = !ENVIRONMENT_IS_WEB && !ENVIRONMENT_IS_NODE && !ENVIR
       true,
       false,
       function () {
-        console.log('[ClaudeDoom] Loaded WAD from wads/' + wad);
+        console.log('[SkillDoom] Loaded WAD from wads/' + wad);
       },
       function () {
-        var msg = '[ClaudeDoom] Failed to load WAD "wads/' + wad + '" (fetch failed or 404). ' +
+        var msg = '[SkillDoom] Failed to load WAD "wads/' + wad + '" (fetch failed or 404). ' +
           'Make sure the file exists in dist/wads/.';
         console.error(msg);
         alert(msg);
@@ -276,13 +276,13 @@ var ENVIRONMENT_IS_SHELL = !ENVIRONMENT_IS_WEB && !ENVIRONMENT_IS_NODE && !ENVIR
   });
 })();
 // end include: preload_wad.js
-// include: /var/folders/w6/84cy02ms2m7b_9sh4wv_xcc80000gn/T/tmpt5o8yp1x.js
+// include: /var/folders/w6/84cy02ms2m7b_9sh4wv_xcc80000gn/T/tmp4y6sluno.js
 
     if (!Module['preRun']) throw 'Module.preRun should exist because file support used it; did a pre-js delete it?';
     necessaryPreJSTasks.forEach((task) => {
       if (Module['preRun'].indexOf(task) < 0) throw 'All preRun tasks that exist before user pre-js code should remain after; did you replace Module or modify Module.preRun?';
     });
-  // end include: /var/folders/w6/84cy02ms2m7b_9sh4wv_xcc80000gn/T/tmpt5o8yp1x.js
+  // end include: /var/folders/w6/84cy02ms2m7b_9sh4wv_xcc80000gn/T/tmp4y6sluno.js
 
 
 var programArgs = [];
