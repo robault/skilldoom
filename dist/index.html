@@ -78,7 +78,7 @@
     </main>
     <footer id="hint">
       <kbd>wasd</kbd> / <kbd>&larr;&uarr;&darr;&rarr;</kbd> move &middot;
-      <kbd>ctrl</kbd> fire &middot;
+      <kbd>&#8679;&nbsp;right shift</kbd> / <kbd>ctrl</kbd> fire &middot;
       <kbd>space</kbd> use / open &middot;
       <kbd>enter</kbd> select |
       <button id="mute" title="Unmute" aria-label="Unmute">&#128263;</button>
@@ -93,7 +93,12 @@
       // mouse-look in this port, so strafe-only A/D would strand you).
       // Registered before the engine's window listeners so it wins the
       // capture order; originals are swallowed, aliases re-dispatched.
-      var keyAlias = { KeyW: ['ArrowUp', 38], KeyS: ['ArrowDown', 40], KeyA: ['ArrowLeft', 37], KeyD: ['ArrowRight', 39] };
+      // Right shift fires: ctrl+arrow is Mission Control on macOS, so the
+      // stock fire key needs a stand-in. Left shift still runs.
+      var keyAlias = {
+        KeyW: ['ArrowUp', 38], KeyS: ['ArrowDown', 40], KeyA: ['ArrowLeft', 37], KeyD: ['ArrowRight', 39],
+        ShiftRight: ['Control', 17, 'ControlLeft']
+      };
       ['keydown', 'keyup'].forEach((type) => {
         window.addEventListener(type, (e) => {
           var to = keyAlias[e.code];
@@ -101,7 +106,7 @@
           e.stopImmediatePropagation();
           e.preventDefault();
           window.dispatchEvent(new KeyboardEvent(type, {
-            key: to[0], code: to[0], keyCode: to[1], which: to[1], bubbles: true
+            key: to[0], code: to[2] || to[0], keyCode: to[1], which: to[1], bubbles: true
           }));
         }, true);
       });

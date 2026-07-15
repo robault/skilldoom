@@ -25,8 +25,8 @@ python3 -m http.server 8666 --directory dist
 
 Open `http://localhost:8666/`.
 
-Controls: WASD or arrow keys move, ctrl fires, space opens doors / use, enter
-selects menu items.
+Controls: WASD or arrow keys move, right shift (or ctrl) fires, space opens
+doors / use, enter selects menu items.
 
 ## Per-harness notes
 
