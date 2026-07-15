@@ -13,7 +13,7 @@ untouched.
 
 Build artifacts from compiling this tree are **not** vendored here — they're
 excluded on purpose: `*.o` object files, the emscripten build outputs
-(`doomgeneric.html`, `doomgeneric.js`, `doomgeneric.wasm`, `doomgeneric.data`),
+(`index.html`, `doomgeneric.js`, `doomgeneric.wasm`, `doomgeneric.data`),
 and `doom1.wad` (a build-time copy of a Freedoom WAD, not part of the engine
 source). The prebuilt bundle that ships to players lives in `dist/` at the
 repo root instead — see `dist/` and `wads/` there.
