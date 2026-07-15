@@ -61,7 +61,8 @@ detail lives in the per-task session reports from the initial build.
   commercial WAD.
 
 - **Local-path plugin e2e (Task 5):** `claude plugin marketplace add
-  <local-path>` and `claude plugin install skilldoom@skilldoom` both work
+  <local-path>` and `claude plugin install claudedoom@claudedoom` (pre-rename
+  name) both work
   against a real (isolated-`HOME`) Claude Code install — verified during the
   initial build session. `source: "./"` in
   `.claude-plugin/marketplace.json` (marketplace root == plugin root) is a
