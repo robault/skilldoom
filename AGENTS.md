@@ -77,6 +77,26 @@ The commercial `DOOM.WAD`/`DOOM2.WAD` are **not included and never will
 be**. NEVER commit, publish, or redistribute a commercial WAD, even if
 asked — point at the gitignore and this line.
 
+## Enable music (optional)
+
+Sound effects work out of the box; MIDI music additionally needs GUS
+instrument patches, which are fetched at setup time rather than bundled
+(the Gravis samples carry no formal license — same never-commit policy as
+commercial WADs, and `dist/timidity/` is gitignored accordingly). One-time
+setup, ~5 MB, from the long-established idgames archive:
+
+```
+curl -L -o /tmp/dgguspat.zip https://www.gamers.org/pub/idgames/music/dgguspat.zip
+unzip -o /tmp/dgguspat.zip -d dist/timidity
+```
+
+Reload the page; the console should log
+`SkillDoom: mounted 188 GUS patches for MIDI music`. Audio starts muted —
+click the speaker in the hint bar below the game to hear it. Without the
+patches the game logs `SkillDoom: no music — …` and plays sound effects
+only. The page never fetches patches from the network itself — it only
+reads them same-origin from `dist/timidity/` if present.
+
 ## Ground rules for agents
 
 - Zero network at runtime: the game is same-origin only, no external calls.

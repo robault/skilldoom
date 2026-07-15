@@ -21,6 +21,12 @@ wads/*
 dist/wads/*
 !dist/wads/.gitkeep
 
+# GUS instrument patches for MIDI music (optional, fetched at setup time —
+# see "Enable music" in AGENTS.md). The Gravis samples carry no formal
+# license, so they are never committed; same policy as commercial WADs.
+dist/timidity/*
+!dist/timidity/.gitkeep
+
 node_modules/
 .DS_Store
 

@@ -41,6 +41,17 @@ hermes skills install <raw SKILL.md URL>
 ```
 *(placeholder URL — filled in at launch)*
 
+## Enable music (optional)
+Sound effects work out of the box; music needs GUS instrument patches,
+fetched once at setup (~5 MB, idgames archive — never committed, see
+.gitignore):
+```
+curl -L -o /tmp/dgguspat.zip https://www.gamers.org/pub/idgames/music/dgguspat.zip
+unzip -o /tmp/dgguspat.zip -d dist/timidity
+```
+Reload; console logs `SkillDoom: mounted 188 GUS patches`. Audio starts
+muted — click the speaker in the hint bar to unmute.
+
 ## Bring your own WAD
 Commercial WADs are never bundled. If the user owns DOOM: copy their
 `DOOM.WAD`/`DOOM2.WAD` into `dist/wads/` (gitignored) and open
