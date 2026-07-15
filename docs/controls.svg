@@ -36,12 +36,12 @@
 
   <text x="219" y="172" text-anchor="middle" font-family="Courier New, Courier, monospace" font-size="14" font-weight="bold" fill="#4A4538" letter-spacing="2">MOVE</text>
 
-  <!-- CTRL -->
+  <!-- RIGHT SHIFT -->
   <g>
-    <rect x="426" y="108" width="76" height="44" rx="6" fill="#9C9484"/>
-    <rect x="426" y="104" width="76" height="44" rx="6" fill="#E7E1D2" stroke="#8A8272" stroke-width="1"/>
-    <rect x="431" y="108" width="66" height="32" rx="4" fill="#F2EDE0"/>
-    <text x="464" y="132" text-anchor="middle" font-family="Courier New, Courier, monospace" font-size="15" font-weight="bold" fill="#3A3529">CTRL</text>
+    <rect x="402" y="108" width="124" height="44" rx="6" fill="#9C9484"/>
+    <rect x="402" y="104" width="124" height="44" rx="6" fill="#E7E1D2" stroke="#8A8272" stroke-width="1"/>
+    <rect x="407" y="108" width="114" height="32" rx="4" fill="#F2EDE0"/>
+    <text x="464" y="132" text-anchor="middle" font-family="Courier New, Courier, monospace" font-size="15" font-weight="bold" fill="#3A3529">&#8679; R SHIFT</text>
   </g>
   <text x="464" y="172" text-anchor="middle" font-family="Courier New, Courier, monospace" font-size="14" font-weight="bold" fill="#4A4538" letter-spacing="2">FIRE</text>
 

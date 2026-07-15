@@ -78,8 +78,12 @@ Open `http://localhost:8666/`. Nothing to compile, nothing to install —
 `dist/` is prebuilt and the python one-liner is the entire stack.
 
 <div align="center">
-  <img src="docs/controls.svg" width="680" alt="Keyboard commands: WASD or arrow keys move, ctrl fires, space uses and opens doors, enter selects menu items">
+  <img src="docs/controls.svg" width="680" alt="Keyboard commands: WASD or arrow keys move, right shift fires, space uses and opens doors, enter selects menu items">
 </div>
+
+Fire lives on right shift because the classic ctrl binding collides with
+macOS — ctrl+arrow is Mission Control's desktop-switch shortcut, and the OS
+eats it before the browser ever sees it. Plain ctrl still fires too.
 
 Audio starts muted so the demons don't announce themselves to your whole
 office; the speaker at the bottom of the page turns them loose.

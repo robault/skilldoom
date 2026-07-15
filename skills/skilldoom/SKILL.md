@@ -15,7 +15,7 @@ Everything is static and local: serve `dist/`, open the URL, play.
 ## Setup (universal, proven)
 1. `git clone <REPO-URL> && cd <repo>` — nothing to install, `dist/` is prebuilt.
 2. `python3 -m http.server 8666 --directory dist`
-3. Open `http://localhost:8666/`. Controls: WASD or arrows move, ctrl fires, space opens doors, enter selects menu items.
+3. Open `http://localhost:8666/`. Controls: WASD or arrows move, right shift (or ctrl) fires, space opens doors, enter selects menu items.
 
 ### Claude Code
 Richer packaging is available: a plugin install path (`claude plugin
