@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="36" height="36">
+  <!-- hand-drawn spark: radiating rays, evocative of Claude, not the official mark -->
+  <g stroke="#D97757" stroke-width="2.4" stroke-linecap="round" fill="none">
+    <line x1="12" y1="3.2" x2="12" y2="7.4"/>
+    <line x1="12" y1="16.6" x2="12" y2="20.8"/>
+    <line x1="3.2" y1="12" x2="7.4" y2="12"/>
+    <line x1="16.6" y1="12" x2="20.8" y2="12"/>
+    <line x1="5.9" y1="5.9" x2="8.8" y2="8.8"/>
+    <line x1="15.2" y1="15.2" x2="18.1" y2="18.1"/>
+    <line x1="5.9" y1="18.1" x2="8.8" y2="15.2"/>
+    <line x1="15.2" y1="8.8" x2="18.1" y2="5.9"/>
+  </g>
+</svg>

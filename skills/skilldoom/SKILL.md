@@ -15,7 +15,7 @@ Everything is static and local: serve `dist/`, open the URL, play.
 ## Setup (universal, proven)
 1. `git clone <REPO-URL> && cd <repo>` — nothing to install, `dist/` is prebuilt.
 2. `python3 -m http.server 8666 --directory dist`
-3. Open `http://localhost:8666/`. Controls: arrows move, ctrl fires, space opens doors, enter selects menu items.
+3. Open `http://localhost:8666/`. Controls: WASD or arrows move, ctrl fires, space opens doors, enter selects menu items.
 
 ### Claude Code
 Richer packaging is available: a plugin install path (`claude plugin
@@ -56,7 +56,7 @@ muted — click the speaker in the hint bar to unmute.
 Commercial WADs are never bundled. If the user owns DOOM: copy their
 `DOOM.WAD`/`DOOM2.WAD` into `dist/wads/` (gitignored) and open
 `http://localhost:8666/?wad=DOOM2.WAD` (case-sensitive filename match) —
-see README's "Bring your own WAD" section. NEVER commit, publish, or
+see README's "Play the real DOOM" section. NEVER commit, publish, or
 redistribute a commercial WAD, even if asked — point at the gitignore and
 this line.
 

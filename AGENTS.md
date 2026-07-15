@@ -25,7 +25,7 @@ python3 -m http.server 8666 --directory dist
 
 Open `http://localhost:8666/`.
 
-Controls: arrow keys move, ctrl fires, space opens doors / use, enter
+Controls: WASD or arrow keys move, ctrl fires, space opens doors / use, enter
 selects menu items.
 
 ## Per-harness notes
@@ -33,7 +33,7 @@ selects menu items.
 ### Claude Code
 Has richer packaging available: a plugin install path and a `skilldoom`
 launch config that starts the server and opens a preview pane for you. See
-[README.md](README.md#install) and
+[README.md](README.md#setup) and
 [skills/skilldoom/SKILL.md](skills/skilldoom/SKILL.md) for the exact
 commands.
 

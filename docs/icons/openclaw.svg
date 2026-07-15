@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="36" height="36">
+  <!-- Molty, the OpenClaw space lobster: round red body, antennae, claw nubs, little legs -->
+  <g>
+    <!-- antennae -->
+    <g stroke="#E14B45" stroke-width="1.5" stroke-linecap="round" fill="none">
+      <path d="M 9.8 6.8 C 9 4.8, 7.8 3.8, 6.4 3.4"/>
+      <path d="M 14.2 6.8 C 15 4.8, 16.2 3.8, 17.6 3.4"/>
+    </g>
+    <circle cx="6.1" cy="3.2" r="0.9" fill="#E14B45"/>
+    <circle cx="17.9" cy="3.2" r="0.9" fill="#E14B45"/>
+    <!-- legs -->
+    <rect x="9.1" y="18.5" width="2.1" height="3" rx="1" fill="#C93A35"/>
+    <rect x="12.8" y="18.5" width="2.1" height="3" rx="1" fill="#C93A35"/>
+    <!-- claw nubs -->
+    <ellipse cx="4.7" cy="13.6" rx="2" ry="2.4" fill="#C93A35"/>
+    <ellipse cx="19.3" cy="13.6" rx="2" ry="2.4" fill="#C93A35"/>
+    <!-- body -->
+    <circle cx="12" cy="13" r="7" fill="#E14B45"/>
+    <!-- eyes with teal pupils -->
+    <circle cx="9.7" cy="10.8" r="1.5" fill="#132430"/>
+    <circle cx="14.3" cy="10.8" r="1.5" fill="#132430"/>
+    <circle cx="10.1" cy="10.5" r="0.55" fill="#49D9C8"/>
+    <circle cx="14.7" cy="10.5" r="0.55" fill="#49D9C8"/>
+  </g>
+</svg>
