@@ -1,0 +1,8 @@
+{
+  "name": "claudedoom",
+  "description": "DOOM in the Claude preview pane. Prebuilt wasm, zero installs, zero network calls. Freedoom included; bring your own WAD for the real thing.",
+  "version": "0.1.0",
+  "author": {
+    "name": "Robert Ault"
+  }
+}

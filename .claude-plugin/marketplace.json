@@ -1,0 +1,13 @@
+{
+  "name": "claudedoom",
+  "owner": {
+    "name": "Robert Ault"
+  },
+  "plugins": [
+    {
+      "name": "claudedoom",
+      "source": "./",
+      "description": "DOOM in the Claude preview pane."
+    }
+  ]
+}
