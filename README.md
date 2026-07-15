@@ -1,96 +1,120 @@
-# SkillDoom
+<div align="center">
+  <img src="docs/hero.gif" width="420" alt="DOOM playing inside the Claude desktop app — chat on the left, game in the preview pane on the right">
 
-> This project is not affiliated with Anthropic. "SkillDoom" plays on the
-> SKILL.md format — the universal cross-harness adapter this project ships
-> as — and DOOM's own difficulty menu, "Choose Skill Level." Hurt me plenty.
+  <h1>SkillDoom</h1>
 
-Serves a prebuilt wasm build of DOOM (via [doomgeneric](https://github.com/ozkl/doomgeneric))
-into a browser preview pane, with [Freedoom](https://freedoom.github.io/) 0.13.0
-bundled as free game data so it runs out of the box — no compiling, no network
-calls, one command to launch.
+  <p>
+    <a href="https://claude.com/claude-code"><img src="docs/icons/claude.svg" width="36" height="36" alt="Claude Code"></a>&nbsp;&nbsp;
+    <a href="https://openai.com/codex"><img src="docs/icons/chatgpt.svg" width="36" height="36" alt="ChatGPT / Codex"></a>&nbsp;&nbsp;
+    <a href="https://github.com/NousResearch/hermes-agent"><img src="docs/icons/hermes.svg" width="36" height="36" alt="Hermes agent"></a>&nbsp;&nbsp;
+    <a href="https://openclaw.ai"><img src="docs/icons/openclaw.svg" width="36" height="36" alt="OpenClaw"></a>
+  </p>
 
-![SkillDoom running in a browser preview pane](docs/hero.png)
+  <em><!-- TK COPY: one-line tagline -->[TK: tagline goes here]</em>
 
-## Install
+  <sub>Not affiliated with Anthropic, OpenAI, Nous Research, OpenClaw, id Software, ZeniMax, or Microsoft.
+  "SkillDoom" plays on the SKILL.md format this project ships as, and DOOM's own difficulty menu:
+  "Choose Skill Level." Hurt me plenty.</sub>
+</div>
 
-### One command (available at launch — not yet published)
+## Don't use this — use AIAIO
 
-Once this repo is public, this is the intended install:
+<!-- TK COPY: this whole section is TK's. Links verified 2026-07-15; keep them. -->
+[TK: your copy goes here]
+
+[Agents in Amnesia (AIAIO)](https://github.com/sene1337/aiaio) by [@bradmillscan](https://x.com/bradmillscan)
+
+## Setup
+
+From "found it on GitHub" to playing: about a minute. Pick your agent.
+
+### Claude Code
 
 ```
-/plugin marketplace add <owner>/<repo>
-```
-
-*(placeholder — the real `owner/repo` will be filled in when this ships;
-don't run this yet, it doesn't resolve to anything today)*
-
-### Proven today: local-path install
-
-This exact flow was tested end-to-end against a real Claude Code install
-using an isolated `HOME`.
-
-```
-claude plugin marketplace add /path/to/SkillDoom
+claude plugin marketplace add robault/skilldoom
 claude plugin install skilldoom@skilldoom
 ```
 
-Then say "run doom" / "play doom", or start the `skilldoom` launch config
-yourself and open the preview pane.
+Then say "run doom". The plugin starts the server and opens the preview pane itself.
 
-### No-plugin fallback
-
-Clone the repo, start the server, open the page — verified during the
-initial build session:
+### OpenClaw
 
 ```
-git clone <REPO-URL> && cd <repo>
+git clone https://github.com/robault/skilldoom && cd skilldoom
 ```
 
-Then either start the `skilldoom` launch config, or run it directly:
+The skill auto-loads from `skills/`. Ask for doom, and the agent serves
+`dist/` and opens `http://localhost:8666/` in its managed browser.
+
+### Hermes
 
 ```
+hermes skills install https://raw.githubusercontent.com/robault/skilldoom/main/skills/skilldoom/SKILL.md
+```
+
+### Any agent, or none
+
+```
+git clone https://github.com/robault/skilldoom && cd skilldoom
 python3 -m http.server 8666 --directory dist
 ```
 
-Open `http://localhost:8666/` in the preview pane.
+Open `http://localhost:8666/`. Nothing to compile, nothing to install —
+`dist/` is prebuilt and the python one-liner is the entire stack.
 
-Using a different agent or harness (OpenClaw, Hermes, etc.)? See
-[AGENTS.md](AGENTS.md).
+**Controls:** arrows move, ctrl fires, space opens doors, enter picks menu
+items. Audio starts muted so the demons don't announce themselves to your
+whole office; the speaker at the bottom of the page turns them loose.
+
+## Customizing
+
+### Play the real DOOM
+
+Freedoom plays out of the box. If you own DOOM or DOOM II
+([Steam sells both](https://store.steampowered.com/app/2280/DOOM__DOOM_II/)):
+
+1. Copy your WAD into `dist/wads/` — e.g. `dist/wads/DOOM2.WAD`.
+2. Open `http://localhost:8666/?wad=DOOM2.WAD`. The filename in the URL
+   must match the file on disk exactly, including case.
+
+Commercial WADs are never bundled here and never will be. `dist/wads/` is
+gitignored so a dropped-in WAD can't sneak into a commit, and a missing or
+misnamed WAD fails loudly instead of quietly falling back to Freedoom.
+
+### Turn the music on
+
+The synth is already in the build; what's missing are the instrument
+sounds — about 5 MB of GUS patches, fetched once:
+
+```
+curl -L -o /tmp/dgguspat.zip https://www.gamers.org/pub/idgames/music/dgguspat.zip
+unzip -o /tmp/dgguspat.zip -d dist/timidity
+```
+
+Reload, unmute, and E1M1 sounds like 1993. Like the WADs, the patches stay
+out of git — the original Gravis samples carry no formal license, so you
+fetch them and this repo doesn't ship them.
+
+## How it works
+
+- `dist/` is a prebuilt wasm port of the DOOM engine with Freedoom data
+  baked in. No toolchain, no build step, no dependencies beyond python3.
+- At runtime the page makes zero network calls. Engine, game data, music,
+  your WADs — everything is served same-origin from `dist/`.
+- WADs and music patches are optional local drop-ins. The page mounts them
+  when they exist and carries on without them when they don't.
 
 ## Credits & lineage
-- **DOOM** engine by **id Software** (GPL-2.0 source release; ZeniMax Media). DOOM is a trademark of id Software LLC. This project is not affiliated with id Software, ZeniMax, Microsoft, or Anthropic.
-- **[doomgeneric](https://github.com/ozkl/doomgeneric)** by ozkl — the portable engine this project vendors (GPL-2.0), pinned at `dcb7a8dbc7a16ce3dda29382ac9aae9d77d21284`.
-- **[Freedoom](https://freedoom.github.io/)** — free game data (BSD 3-clause), bundled so it plays instantly. This project bundles Freedoom 0.13.0.
-- Inspired by **[AIAIO](https://github.com/sene1337/aiaio)** by [@bradmillscan](https://x.com/bradmillscan) — the game that turns YOUR agent sessions into playable levels. Same one-command trick, pointed at your own history. Go play it.
 
-## Controls
-- Arrow keys — move
-- Ctrl — fire
-- Space — open doors / use
-- Enter — select menu items
-
-## Bring your own WAD
-
-Freedoom ships by default so the game runs instantly with zero setup. If you
-own `DOOM.WAD` / `DOOM2.WAD` (or any other IWAD), you can use it instead:
-
-1. Copy your WAD file into `dist/wads/` (e.g. `dist/wads/DOOM2.WAD`).
-2. Open `http://localhost:8666/?wad=DOOM2.WAD` — the filename in the query
-   string must match the file on disk exactly, including case.
-
-The commercial `DOOM.WAD`/`DOOM2.WAD` are **not included and never will be**.
-`dist/wads/*` is gitignored (only a `.gitkeep` is tracked) specifically so a
-dropped-in commercial WAD can never accidentally get committed. A missing or
-misnamed WAD fails loudly (console error + alert) instead of silently
-falling back to Freedoom.
-
-## Known limitations
-- **No MIDI music.** The build doesn't preload a Timidity soundfont, so
-  music doesn't play. Sound effects work fine.
-- Saving/config persistence, touch controls, and multiplayer are out of
-  scope for v1 (see the project plan under `docs/plans/`).
-
-## Status
-
-Core engine, launch config, plugin packaging, and BYO-WAD loading are all
-built and verified end-to-end during the initial build session.
+- **DOOM** engine by **id Software** (GPL-2.0 source release; ZeniMax
+  Media). DOOM is a trademark of id Software LLC.
+- **[doomgeneric](https://github.com/ozkl/doomgeneric)** by ozkl — the
+  portable engine this project vendors (GPL-2.0), pinned at
+  `dcb7a8dbc7a16ce3dda29382ac9aae9d77d21284`.
+- **[Freedoom](https://freedoom.github.io/)** — free game data
+  (BSD 3-clause), bundled so it plays instantly. This project bundles
+  Freedoom 0.13.0.
+- Inspired by **[AIAIO](https://github.com/sene1337/aiaio)** by
+  [@bradmillscan](https://x.com/bradmillscan) — the game that turns YOUR
+  agent sessions into playable levels. Same one-command trick, pointed at
+  your own history. Go play it.

@@ -33,7 +33,7 @@ selects menu items.
 ### Claude Code
 Has richer packaging available: a plugin install path and a `skilldoom`
 launch config that starts the server and opens a preview pane for you. See
-[README.md](README.md#install) and
+[README.md](README.md#setup) and
 [skills/skilldoom/SKILL.md](skills/skilldoom/SKILL.md) for the exact
 commands.
 

@@ -56,7 +56,7 @@ muted — click the speaker in the hint bar to unmute.
 Commercial WADs are never bundled. If the user owns DOOM: copy their
 `DOOM.WAD`/`DOOM2.WAD` into `dist/wads/` (gitignored) and open
 `http://localhost:8666/?wad=DOOM2.WAD` (case-sensitive filename match) —
-see README's "Bring your own WAD" section. NEVER commit, publish, or
+see README's "Play the real DOOM" section. NEVER commit, publish, or
 redistribute a commercial WAD, even if asked — point at the gitignore and
 this line.
 

@@ -17,13 +17,10 @@ sessions into the game.
 ## Notes for whoever posts this
 
 - Fill in the repo link once it's public — do not post with a placeholder.
-- Attach media: `docs/hero.png` (static) and/or `docs/gameplay.gif`
-  (attract-mode motion) — both already captured and committed.
-- `docs/gameplay.gif` is a real capture (10 Playwright screenshots of
-  attract-mode gameplay, ~1.5s apart, stitched with `ffmpeg`), not a
-  placeholder — but it's a demo/attract-mode loop, not actual play. If a
-  higher-quality live-play capture gets recorded at launch time (someone
-  actually playing, not the attract-mode demo), swap it in before posting.
+- Attach media: `docs/hero.gif` — a real capture of live play inside the
+  Claude desktop app (screen-recorded 2026-07-15, driven by the agent
+  itself; chat on the left, game on the right). It replaced the earlier
+  `hero.png`/`gameplay.gif`, which showed the old stock-emscripten shell.
 - Tag placement: `@bradmillscan` is the AIAIO author's handle
   (https://x.com/bradmillscan per `skills/skilldoom/SKILL.md` and
   `README.md`) — verify the handle is still current before posting, since
