@@ -1,0 +1,13 @@
+# NEVER commit commercial game data
+DOOM.WAD
+DOOM1.WAD
+DOOM2.WAD
+doom.wad
+doom1.wad
+doom2.wad
+wads/*
+!wads/freedoom1.wad
+!wads/freedoom2.wad
+!wads/FREEDOOM-COPYING.txt
+node_modules/
+.DS_Store
